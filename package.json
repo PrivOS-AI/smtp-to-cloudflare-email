@@ -1,0 +1,45 @@
+{
+  "name": "@privos-ai/smtp-to-cloudflare-email",
+  "version": "0.1.0",
+  "description": "Tiny SMTP server that relays messages to Cloudflare Email Service REST API",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PrivOS-AI/smtp-to-cloudflare-email.git"
+  },
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "smtp-to-cf": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "lint": "eslint src --ext .ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "mailparser": "^3.7.2",
+    "pino": "^9.5.0",
+    "smtp-server": "^3.13.6"
+  },
+  "devDependencies": {
+    "@types/mailparser": "^3.4.6",
+    "@types/node": "^22.19.19",
+    "@types/smtp-server": "^3.5.13",
+    "eslint": "^9.16.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.8"
+  }
+}

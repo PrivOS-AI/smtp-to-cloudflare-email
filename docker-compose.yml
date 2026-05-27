@@ -1,0 +1,12 @@
+services:
+  smtp-to-cf:
+    image: ghcr.io/privos-ai/smtp-to-cloudflare-email:latest
+    container_name: smtp-to-cf
+    restart: unless-stopped
+    env_file: .env
+    network_mode: host
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:2526/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
